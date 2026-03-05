@@ -140,7 +140,7 @@
                     ],
                     "image": "us-docker.pkg.dev/cloud-tpu-v2-images/pathways/proxy_server:20260206-jax_0.8.2",
                     "name": "pathways-proxy",
-                    "ports": [ { "containerPort": 29000, "protocol": "TCP" } ],
+                    "ports": [ { "containerPort": 29000, "protocol": "TCP" }],
                     "resources": {},
                     "restartPolicy": "Always",
                     "volumeMounts": [
@@ -279,34 +279,7 @@
                     },
                     "securityContext": { "privileged": true },
                     "volumeMounts": [ { "mountPath": "/output", "name": "shared-output" } ]
-                  },
-                  {
-                    "name": "pathways-benchmark",
-                    "image": "INSERT_DOCKER_IMAGE",
-                    "command": [ "bash", "/var/arc/arc-pw-jobset-startup.sh" ],
-                    "env": [
-                      { "name": "JAX_BACKEND_TARGET", "value": "grpc://localhost:29000" },
-                      { "name": "XCLOUD_ENVIRONMENT", "value": "GCP" },
-                      { "name": "JAX_PLATFORMS", "value": "proxy" },
-                      { "name": "TPU_SKIP_MDS_QUERY", "value": "true" },
-                      { "name": "IFRT_PROXY_LARGE_TRANSFER_OPTIMIZATION_DIRECTORY", "value": "/tmp/ifrt_proxy" },
-                      { "name": "JAX_ENABLE_COMPILATION_CACHE", "value": "0" }
-                    ],
-                    "volumeMounts": [
-                      { "mountPath": "/output", "name": "shared-output" },
-                      { "mountPath": "/tmp/ifrt_proxy", "name": "shared-memory" }
-                    ],
-                    "resources": {
-                      "requests": {
-                        "cpu": "500m",
-                        "memory": "4Gi"
-                      },
-                      "limits": {
-                        "cpu": "1",
-                        "memory": "8Gi"
-                      }
-                    }
-                }
+                  }
                 ],
                 "dnsPolicy": "ClusterFirstWithHostNet",
                 "hostAliases": [

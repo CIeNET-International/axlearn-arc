@@ -40,6 +40,9 @@ fi
 
 # Modify the batch size to account for TPU v6e 4x4
 sed -i 's/train_batch_size=train_batch_size/train_batch_size=32/g' /root/axlearn/experiments/text/gpt/fuji.py
+sed -i 's/lr_warmup_steps: int = 2000/lr_warmup_steps: int = 50/g' /root/axlearn/experiments/text/gpt/common.py
+sed -i '/trn2_config = _generate_trn2_custom_configs/a \    max_step=500' /root/axlearn/experiments/text/gpt/fuji.py
+sed -i '/max_step=max_step,/a \            save_every_n_steps=100,' /root/axlearn/experiments/text/gpt/fuji.py
 
 # Start the training loop
 python3 -m axlearn.common.launch_trainer_main \

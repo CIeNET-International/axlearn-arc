@@ -33,17 +33,12 @@ fi
 
 uv pip install .[core,tpu]
 
-sleep 60
 # Run any post-setup command if defined and not set to INSERT_POST_SETUP_CMD
 if [ "$POST_SETUP_CMD" != "INSERT_POST_SETUP_CMD" ]; then
     eval "$POST_SETUP_CMD"
 fi
 
-# Benchmarking
-  echo "Benchamarking Colocated python......"
-  echo "GCS Bucket ${GCS_PREFIX}/runs/${GIT_BRANCH}/${GH_RUN_ID} ......"
+# Run the colocated python benchmark script to calculate Data loading time.
+python3 axlearn/cloud/gcp/examples/colocated_python_benchmark.py \
+    --ckpt_path gs://axlearn-arc-testing/testing/runs/main/22747426067/checkpoints/step_00000100 --method colocated
 
-  python /root/axlearn/cloud/gcp/examples/colocated_python_benchmark.py \
-      --ckpt_path ${GCS_PREFIX}/runs/${GIT_BRANCH}/${GH_RUN_ID} --method colocated --profile
-
-  echo "End Benchmarking Colocated Python......"
